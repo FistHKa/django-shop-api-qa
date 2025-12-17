@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2 class="my-4">Your Cart</h2>
+
+{% if cart_items %}
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th class="text-center align-middle">Course</th>
+                <th class="text-center align-middle">Quantity</th>
+                <th class="text-center align-middle">Price per Course</th>
+                <th class="text-center align-middle">Subtotal</th>
+                <th class="text-center align-middle">Action</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for item in cart_items %}
+            <tr>
+                <td>{{ item.course.title }}</td>
+                <td class="text-center align-middle">
+                    <!-- Decrease quantity -->
+                    <form action="{% url 'shop:decrease_quantity_courses_in_cart' item.course.id %}" method="post" class="d-inline">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-outline-secondary btn-sm">-</button>
+                    </form>
+
+                    <span class="px-2">{{ item.quantity }}</span>
+
+                    <!-- Increase quantity -->
+                    {% if item.quantity >= MAX_CART_ITEMS_QTY %}
+                        <button class="btn btn-outline-secondary btn-sm" disabled>+</button>
+                    {% else %}
+                        <form action="{% url 'shop:increase_quantity_courses_in_cart' item.course.id %}" method="post" class="d-inline">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-outline-secondary btn-sm">+</button>
+                        </form>
+                    {% endif %}   
+                </td>
+                <td class="text-center align-middle">${{ item.course.price }}</td>
+                <td class="text-center align-middle">${{ item.subtotal }}</td>
+                <td class="text-center align-middle">
+                    <!-- Remove -->
+                    <form action="{% url 'shop:remove_from_cart' item.course.id %}" method="post" class="d-inline">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-sm btn-danger">Remove</button>
+                    </form>
+                </td>
+            </tr>
+        {% endfor %}
+        </tbody>
+        <tfoot>
+            <tr>
+                <td colspan="3" class="text-end fw-bold">Total:</td>
+                <td class="fw-bold text-center align-middle">${{ total_price }}</td>
+                <td class="text-center align-middle">
+                    <a href="{% url 'shop:checkout' %}" class="btn btn-success">Checkout</a>
+                </td>
+            </tr>
+        </tfoot>
+    </table>
+{% else %}
+    <p>Your cart is empty.</p>
+{% endif %}
+<a href="{% url 'shop:index' %}" class="btn btn-sm btn-primary mt-3">
+    Back to shop
+</a>
+{% endblock %}

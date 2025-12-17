@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+      - master
+  pull_request:
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+
+    steps:
+      # 1. Download the repository code to the GitHub virtual machine
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # 2. Create .env for tests
+      - name: Create .env for tests
+        run: |
+          echo "DJANGO_SECRET_KEY=test-secret-key-from-ci" > .env
+
+      # 3. Show Docker versions
+      - name: Show Docker versions
+        run: |
+          docker --version
+          docker compose version
+      
+      # 4. Build Docker image
+      - name: Build Docker image
+        run: |
+          docker compose build
+
+      # 5. Run tests (with pytest) in Docker
+      - name: Run tests in Docker
+        run: |
+          docker compose run --rm web pytest

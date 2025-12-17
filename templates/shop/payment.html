@@ -1,0 +1,83 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2 class="text-center mb-4">Payment</h2>
+
+    <div class="alert alert-warning" role="alert">
+        Demo only - do not enter real card data
+    </div>
+
+    <div class="card shadow">
+        <div class="card-body">
+            <form method="post" class="needs-validation" novalidate autocomplete="off">
+                {% csrf_token %}
+
+                <div class="mb-3">
+                    <label for="cardName" class="form-label">Cardholder Name</label>
+                    <input id="cardName" name="cardName" type="text" class="form-control"
+                           placeholder="John Kim" required>
+                    <div class="invalid-feedback">Please enter the cardholder name</div>
+                </div>
+
+                <div class="mb-3">
+                    <label for="cardNumber" class="form-label">Card Number</label>
+                    <input id="cardNumber" name="cardNumber" type="text" class="form-control" 
+                           placeholder="1234 5678 9012 3456"
+                           inputmode="numeric" pattern="^(\d{4}\s){3}\d{4}$|^\d{16}$" 
+                           maxlength="19" required>
+                    <div class="form-text">16 digits, spaces optional (e.g. 1234 5678 9012 3456).</div>
+                    <div class="invalid-feedback">Enter a valid 16-digit card number.</div>
+                </div>
+
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label for="expiry" class="form-label">Expiry (MM/YY)</label>
+                        <input id="expiry" name="expiry" type="text" class="form-control" 
+                               placeholder="01/28" inputmode="numeric"
+                               pattern="^(0[1-9]|1[0-2])\/\d{2}$" maxlength="5" required>
+                        <div class="invalid-feedback">Use MM/YY format, e.g. 01/28.</div> 
+                    </div>
+                    <div class="col-md-6">
+                        <label for="cvv" class="form-label">CVV</label>
+                        <input id="cvv" name="cvv" type="text" class="form-control" 
+                               placeholder="123" inputmode="numeric"
+                               pattern="^\d{3,4}$" maxlength="4" required>
+                        <div class="invalid-feedback">3-4 digits.</div>
+                    </div>
+                </div>
+
+                <div class="text-end mb-3 mt-2 fw-bold">
+                    Total: ${{ total_price }}
+                </div>
+
+                <button id="payBtn" type="submit" class="btn btn-success w-100">
+                    <span class="spinner-border spinner-border-sm me-2 d-none" role="status"
+                          aria-hidden="true"></span>
+                    Pay Now
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+    // HTML5 Validation + Resubmit Blocker
+    (function () {
+        const form = document.querySelector('form.needs-validation');
+        const btn = document.getElementById('payBtn');
+        const spin = btn.querySelector('.spinner-border');
+
+        form.addEventListener('submit', function (e) {
+            if (!form.checkValidity()) {
+                e.preventDefault();
+                e.stopPropagation();
+            } else {
+                btn.disabled = true;
+                spin.classList.remove('d-none');
+            }
+            form.classList.add('was-validated');
+        }, false);
+    })();
+</script>
+{% endblock %}

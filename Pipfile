@@ -1,0 +1,21 @@
+[[source]]
+url = "https://pypi.org/simple"
+verify_ssl = true
+name = "pypi"
+
+[packages]
+django = ">=4.2,<5.0"
+djangorestframework = ">=3.16"
+django-filter = ">=25.1"
+drf-spectacular = ">=0.28.0"
+python-dotenv = "*"
+
+[dev-packages]
+pytest = ">=8.4"
+pytest-django = ">=4.11"
+factory-boy = ">=3.3"
+pytest-factoryboy = ">=2.0"
+faker = ">=30.0"
+
+[requires]
+python_version = "3.11"
